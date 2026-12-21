@@ -133,6 +133,13 @@
         "com.unity.modules.imgui": "1.0.0"
       }
     },
+    "com.yakanashe.yautl": {
+      "version": "https://github.com/ferrondw/yaks-unity-packages.git?path=Packages/Yautl",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "a4bdb5aa6ce929bf31f73cbbd643ac0ba811c303"
+    },
     "com.unity.modules.accessibility": {
       "version": "1.0.0",
       "depth": 0,
