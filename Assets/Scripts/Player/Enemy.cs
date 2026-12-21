@@ -13,6 +13,5 @@ public class Enemy : MonoBehaviour
         var vertical = Input.GetAxisRaw("Vertical") * Time.deltaTime * movementSpeed;
         
         transform.Translate(new Vector3(0, 0, vertical), Space.Self);
-        transform.LookAt(lookAtTarget, transform.up);
     }
 }
