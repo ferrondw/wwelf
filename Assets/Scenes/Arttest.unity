@@ -236,6 +236,99 @@ MonoBehaviour:
   m_LightCookieSize: {x: 1, y: 1}
   m_LightCookieOffset: {x: 0, y: 0}
   m_SoftShadowQuality: 0
+--- !u!1001 &725050303
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 562a18a2472ca4543bc382d8110c8472,
+        type: 3}
+      propertyPath: m_LocalScale.x
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 562a18a2472ca4543bc382d8110c8472,
+        type: 3}
+      propertyPath: m_LocalScale.y
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 562a18a2472ca4543bc382d8110c8472,
+        type: 3}
+      propertyPath: m_LocalScale.z
+      value: 27.072582
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 562a18a2472ca4543bc382d8110c8472,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.191
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 562a18a2472ca4543bc382d8110c8472,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.67
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 562a18a2472ca4543bc382d8110c8472,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.4877529
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 562a18a2472ca4543bc382d8110c8472,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.73033905
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 562a18a2472ca4543bc382d8110c8472,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.68302697
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 562a18a2472ca4543bc382d8110c8472,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.008448265
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 562a18a2472ca4543bc382d8110c8472,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.0027650408
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 562a18a2472ca4543bc382d8110c8472,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 562a18a2472ca4543bc382d8110c8472,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 562a18a2472ca4543bc382d8110c8472,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 562a18a2472ca4543bc382d8110c8472,
+        type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 562a18a2472ca4543bc382d8110c8472,
+        type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dbe617cd7d0c0fa4c959f445d43c8933, type: 2}
+    - target: {fileID: 919132149155446097, guid: 562a18a2472ca4543bc382d8110c8472,
+        type: 3}
+      propertyPath: m_Name
+      value: MickeyChestnut
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 562a18a2472ca4543bc382d8110c8472, type: 3}
 --- !u!1 &1190357203
 GameObject:
   m_ObjectHideFlags: 0
@@ -395,7 +488,7 @@ PrefabInstance:
         type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: d3432ae18805cbc4a949b3cbc63ef9cf, type: 2}
+      objectReference: {fileID: 2100000, guid: d47f752868e79e64fbbd0705576ac9ff, type: 2}
     - target: {fileID: 919132149155446097, guid: 38f4821a38b21f94aaf20ea1f869cf74,
         type: 3}
       propertyPath: m_Name
@@ -413,3 +506,4 @@ SceneRoots:
   - {fileID: 1190357206}
   - {fileID: 44847843}
   - {fileID: 1897352950}
+  - {fileID: 725050303}
