@@ -13,7 +13,7 @@ public class Player : MonoBehaviour
     [SerializeField] private int maxHealth = 8;
     [SerializeField] private Slider healthSlider;
 
-    private bool _locked;
+    private bool _locked = true;
     private int _health;
 
     public void Lock()
@@ -24,6 +24,17 @@ public class Player : MonoBehaviour
     public void Unlock()
     {
         _locked = false;
+    }
+
+    public void ResetHealth()
+    {
+        _health = maxHealth;
+        healthSlider.value = (float)_health / (float)maxHealth;
+    }
+
+    public void SetTarget(GameObject target)
+    {
+        lookAtTarget = target.transform;
     }
 
     private void Start()
@@ -37,6 +48,7 @@ public class Player : MonoBehaviour
 
         var horizontal = Input.GetAxisRaw("Horizontal") * Time.deltaTime * movementSpeed;
         var vertical = Input.GetAxisRaw("Vertical") * Time.deltaTime * movementSpeed;
+        if (Vector3.Distance(transform.position, lookAtTarget.position) < 1f && vertical > 0) vertical = 0; 
 
         transform.Translate(new Vector3(horizontal, 0, vertical), Space.Self);
         transform.LookAt(lookAtTarget, transform.up);
@@ -67,8 +79,7 @@ public class Player : MonoBehaviour
     {
         TweenRunner.Instance.KillAllFrom(leftArm);
         leftArm.localPosition = new Vector3(-0.43f, 0.58f, 0.7f);
-        var tween = new Tween<Vector3>(leftArm, () => leftArm.localPosition, value => leftArm.localPosition = value,
-            new Vector3(-0.43f, 0.58f, 0.32f), 0.3f, EaseType.OutQuad, Vector3.Lerp);
+        var tween = new Tween<Vector3>(leftArm, () => leftArm.localPosition, value => leftArm.localPosition = value, new Vector3(-0.43f, 0.58f, 0.32f), 0.3f, EaseType.OutQuad, Vector3.Lerp);
         TweenRunner.Instance.Run(tween);
         if (Vector3.Distance(transform.position, lookAtTarget.position) < 1.8f)
         {

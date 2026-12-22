@@ -4,11 +4,12 @@ using Yakanashe.Yautl;
 
 public class CameraFollow : MonoBehaviour
 {
-    [SerializeField] private Transform target;
+    [SerializeField] private Transform[] targets;
+    [SerializeField] private int currentTarget;
     [SerializeField] private float smoothTime;
     
     private Vector3 _velocity = Vector3.zero;
-    private bool _locked = true;
+    private bool _locked;
 
     public void Lock()
     {
@@ -18,6 +19,11 @@ public class CameraFollow : MonoBehaviour
     public void Unlock()
     {
         _locked = false;
+    }
+
+    public void SetTarget(int id)
+    {
+        currentTarget = id;
     }
 
     public void TweenIntro()
@@ -30,6 +36,7 @@ public class CameraFollow : MonoBehaviour
     private void Update()
     {
         if (_locked) return;
+        var target = targets[currentTarget];
         transform.position = Vector3.SmoothDamp(transform.position, target.position, ref _velocity, smoothTime);
         transform.rotation = Quaternion.Slerp(transform.rotation, target.rotation, smoothTime);
     }

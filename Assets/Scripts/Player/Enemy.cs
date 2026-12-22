@@ -16,6 +16,9 @@ public class Enemy : MonoBehaviour
     [SerializeField] private Transform leftArm;
     [SerializeField] private Transform rightArm;
     [SerializeField] private int maxHealth = 8;
+    [SerializeField] private float sideStepSpeed = 0.7f;
+    [SerializeField] private float lungeSpeed = 0.6f;
+    [SerializeField] private float lungeChance = 0.5f;
     [SerializeField] private Slider healthSlider;
     [SerializeField] private float hitCooldown;
 
@@ -48,7 +51,7 @@ public class Enemy : MonoBehaviour
 
         if (Time.time % 0.5f < 0.1f)
         {
-            _randomVertical = Random.value > 0.5 ? 0.6f : -0.6f;
+            _randomVertical = Random.value > lungeChance ? lungeSpeed : -lungeSpeed;
         }
 
         var nearPlayer = distance < minMaxTargetDistance.x ? -1 : distance > minMaxTargetDistance.y ? 1 : _randomVertical;
@@ -56,7 +59,7 @@ public class Enemy : MonoBehaviour
 
         if (Time.time % randomHorizontalCycleSpeed < 0.1f)
         {
-            _randomHorizontal = Mathf.Round(Random.value * 2 - 1) * (movementSpeed * 0.7f) * Time.deltaTime;
+            _randomHorizontal = Mathf.Round(Random.value * 2 - 1) * sideStepSpeed * Time.deltaTime;
         }
 
         transform.Translate(new Vector3(_randomHorizontal, 0, vertical), Space.Self);
@@ -90,9 +93,9 @@ public class Enemy : MonoBehaviour
     public void LeftPunch()
     {
         TweenRunner.Instance.KillAllFrom(leftArm);
-        leftArm.localPosition = new Vector3(-0.3f, 0.5f, 0.8f);
+        leftArm.localPosition = new Vector3(0.3f, 0.5f, 0.8f);
         var tween = new Tween<Vector3>(leftArm, () => leftArm.localPosition, value => leftArm.localPosition = value,
-            new Vector3(-0.3f, 0.5f, 0.3f), 0.3f, EaseType.OutQuad, Vector3.Lerp);
+            new Vector3(0.3f, 0.5f, 0.3f), 0.3f, EaseType.OutQuad, Vector3.Lerp);
         TweenRunner.Instance.Run(tween);
         moveToTarget.GetComponent<Player>().Hit();
     }
@@ -100,9 +103,9 @@ public class Enemy : MonoBehaviour
     public void RightPunch()
     {
         TweenRunner.Instance.KillAllFrom(rightArm);
-        rightArm.localPosition = new Vector3(0.3f, 0.5f, 0.8f);
+        rightArm.localPosition = new Vector3(-0.3f, 0.5f, 0.8f);
         var tween = new Tween<Vector3>(rightArm, () => rightArm.localPosition, value => rightArm.localPosition = value,
-            new Vector3(0.3f, 0.5f, 0.3f), 0.3f, EaseType.OutQuad, Vector3.Lerp);
+            new Vector3(-0.3f, 0.5f, 0.3f), 0.3f, EaseType.OutQuad, Vector3.Lerp);
         TweenRunner.Instance.Run(tween);
         moveToTarget.GetComponent<Player>().Hit();
     }
