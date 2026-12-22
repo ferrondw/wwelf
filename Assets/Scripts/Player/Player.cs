@@ -34,10 +34,10 @@ public class Player : MonoBehaviour
     private void Update()
     {
         if (_locked) return;
-        
+
         var horizontal = Input.GetAxisRaw("Horizontal") * Time.deltaTime * movementSpeed;
         var vertical = Input.GetAxisRaw("Vertical") * Time.deltaTime * movementSpeed;
-        
+
         transform.Translate(new Vector3(horizontal, 0, vertical), Space.Self);
         transform.LookAt(lookAtTarget, transform.up);
 
@@ -45,12 +45,12 @@ public class Player : MonoBehaviour
         {
             LeftPunch();
         }
-        
+
         if (Input.GetKeyDown(KeyCode.P))
         {
             RightPunch();
         }
-        
+
         // clamp pos
         var clampedX = Mathf.Clamp(transform.position.x, area.bounds.min.x, area.bounds.max.x);
         var clampedZ = Mathf.Clamp(transform.position.z, area.bounds.min.z, area.bounds.max.z);
@@ -66,8 +66,9 @@ public class Player : MonoBehaviour
     public void LeftPunch()
     {
         TweenRunner.Instance.KillAllFrom(leftArm);
-        leftArm.localPosition = new Vector3(-0.6f, 0.4f, 1f);
-        var tween = new Tween<Vector3>(leftArm, () => leftArm.localPosition, value => leftArm.localPosition = value, new Vector3(-0.6f, 0.3f, 0.5f), 0.3f, EaseType.OutQuad, Vector3.Lerp);
+        leftArm.localPosition = new Vector3(-0.43f, 0.58f, 0.7f);
+        var tween = new Tween<Vector3>(leftArm, () => leftArm.localPosition, value => leftArm.localPosition = value,
+            new Vector3(-0.43f, 0.58f, 0.32f), 0.3f, EaseType.OutQuad, Vector3.Lerp);
         TweenRunner.Instance.Run(tween);
         if (Vector3.Distance(transform.position, lookAtTarget.position) < 1.8f)
         {
@@ -78,8 +79,9 @@ public class Player : MonoBehaviour
     public void RightPunch()
     {
         TweenRunner.Instance.KillAllFrom(rightArm);
-        rightArm.localPosition = new Vector3(0.6f, 0.4f, 1f);
-        var tween = new Tween<Vector3>(rightArm, () => rightArm.localPosition, value => rightArm.localPosition = value, new Vector3(0.6f, 0.3f, 0.5f), 0.3f, EaseType.OutQuad, Vector3.Lerp);
+        rightArm.localPosition = new Vector3(0.43f,0.58f,0.7f);
+        var tween = new Tween<Vector3>(rightArm, () => rightArm.localPosition, value => rightArm.localPosition = value,
+            new Vector3(0.43f,0.58f,0.32f), 0.3f, EaseType.OutQuad, Vector3.Lerp);
         TweenRunner.Instance.Run(tween);
         if (Vector3.Distance(transform.position, lookAtTarget.position) < 1.8f)
         {

@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using Yakanashe.Yautl;
 
 public class CameraFollow : MonoBehaviour
 {
@@ -17,6 +18,13 @@ public class CameraFollow : MonoBehaviour
     public void Unlock()
     {
         _locked = false;
+    }
+
+    public void TweenIntro()
+    {
+        var cam = GetComponent<Camera>();
+        var tween = new Tween<float>(transform, () => cam.fieldOfView, v => cam.fieldOfView = v, 70, 1f, EaseType.OutQuad, Mathf.Lerp);
+        TweenRunner.Instance.Run(tween);
     }
 
     private void Update()
