@@ -19,6 +19,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float sideStepSpeed = 0.7f;
     [SerializeField] private float lungeSpeed = 0.6f;
     [SerializeField] private float lungeChance = 0.5f;
+    [SerializeField] private float hitChance = 0.6f;
     [SerializeField] private Slider healthSlider;
     [SerializeField] private float hitCooldown;
 
@@ -54,7 +55,8 @@ public class Enemy : MonoBehaviour
             _randomVertical = Random.value > lungeChance ? lungeSpeed : -lungeSpeed;
         }
 
-        var nearPlayer = distance < minMaxTargetDistance.x ? -1 : distance > minMaxTargetDistance.y ? 1 : _randomVertical;
+        var nearPlayer = distance < minMaxTargetDistance.x ? -1 :
+            distance > minMaxTargetDistance.y ? 1 : _randomVertical;
         var vertical = nearPlayer * movementSpeed * Time.deltaTime;
 
         if (Time.time % randomHorizontalCycleSpeed < 0.1f)
@@ -64,17 +66,20 @@ public class Enemy : MonoBehaviour
 
         transform.Translate(new Vector3(_randomHorizontal, 0, vertical), Space.Self);
         transform.LookAt(moveToTarget);
-        
-        if(distance > minMaxTargetDistance.x && distance < hitDistance && Time.time - _lastHit > hitCooldown)
+
+        if (distance > minMaxTargetDistance.x && distance < hitDistance && Time.time - _lastHit > hitCooldown)
         {
             _lastHit = Time.time;
-            if (Random.value > 0.5f)
+            if (Random.value < hitChance)
             {
-                LeftPunch();
-            }
-            else
-            {
-                RightPunch();
+                if (Random.value > 0.5f)
+                {
+                    LeftPunch();
+                }
+                else
+                {
+                    RightPunch();
+                }
             }
         }
 

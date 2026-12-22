@@ -36,6 +36,14 @@ public class IntroSequence : MonoBehaviour
 
         OnComplete?.Invoke();
     }
+
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            OnComplete?.Invoke();
+        }
+    }
 }
 
 [Serializable]
