@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.UI;
 using Yakanashe.Yautl;
 
 public class Player : MonoBehaviour
@@ -9,8 +10,11 @@ public class Player : MonoBehaviour
     [SerializeField] private Transform leftArm;
     [SerializeField] private Transform rightArm;
     [SerializeField] private Collider area;
+    [SerializeField] private int maxHealth = 8;
+    [SerializeField] private Slider healthSlider;
 
     private bool _locked;
+    private int _health;
 
     public void Lock()
     {
@@ -21,7 +25,12 @@ public class Player : MonoBehaviour
     {
         _locked = false;
     }
-    
+
+    private void Start()
+    {
+        _health = maxHealth;
+    }
+
     private void Update()
     {
         if (_locked) return;
@@ -34,23 +43,47 @@ public class Player : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.I))
         {
-            TweenRunner.Instance.KillAllFrom(leftArm);
-            leftArm.localPosition = new Vector3(-0.6f, 0.4f, 1f);
-            var tween = new Tween<Vector3>(leftArm, () => leftArm.localPosition, value => leftArm.localPosition = value, new Vector3(-0.6f, 0.3f, 0.5f), 0.3f, EaseType.OutQuad, Vector3.Lerp);
-            TweenRunner.Instance.Run(tween);
+            LeftPunch();
         }
         
         if (Input.GetKeyDown(KeyCode.P))
         {
-            TweenRunner.Instance.KillAllFrom(rightArm);
-            rightArm.localPosition = new Vector3(0.6f, 0.4f, 1f);
-            var tween = new Tween<Vector3>(rightArm, () => rightArm.localPosition, value => rightArm.localPosition = value, new Vector3(0.6f, 0.3f, 0.5f), 0.3f, EaseType.OutQuad, Vector3.Lerp);
-            TweenRunner.Instance.Run(tween);
+            RightPunch();
         }
         
         // clamp pos
         var clampedX = Mathf.Clamp(transform.position.x, area.bounds.min.x, area.bounds.max.x);
         var clampedZ = Mathf.Clamp(transform.position.z, area.bounds.min.z, area.bounds.max.z);
         transform.position = new Vector3(clampedX, transform.position.y, clampedZ);
+    }
+
+    public void Hit()
+    {
+        _health--;
+        healthSlider.value = (float)_health / (float)maxHealth;
+    }
+
+    public void LeftPunch()
+    {
+        TweenRunner.Instance.KillAllFrom(leftArm);
+        leftArm.localPosition = new Vector3(-0.6f, 0.4f, 1f);
+        var tween = new Tween<Vector3>(leftArm, () => leftArm.localPosition, value => leftArm.localPosition = value, new Vector3(-0.6f, 0.3f, 0.5f), 0.3f, EaseType.OutQuad, Vector3.Lerp);
+        TweenRunner.Instance.Run(tween);
+        if (Vector3.Distance(transform.position, lookAtTarget.position) < 1.8f)
+        {
+            lookAtTarget.GetComponent<Enemy>().Hit();
+        }
+    }
+
+    public void RightPunch()
+    {
+        TweenRunner.Instance.KillAllFrom(rightArm);
+        rightArm.localPosition = new Vector3(0.6f, 0.4f, 1f);
+        var tween = new Tween<Vector3>(rightArm, () => rightArm.localPosition, value => rightArm.localPosition = value, new Vector3(0.6f, 0.3f, 0.5f), 0.3f, EaseType.OutQuad, Vector3.Lerp);
+        TweenRunner.Instance.Run(tween);
+        if (Vector3.Distance(transform.position, lookAtTarget.position) < 1.8f)
+        {
+            lookAtTarget.GetComponent<Enemy>().Hit();
+        }
     }
 }
