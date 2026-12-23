@@ -1,16 +1,12 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
 public class Audience : MonoBehaviour
 {
-    public float scale = 0.7f;
-    public float speed = 2f;
-
     private float _offset;
     private Vector3 _basePos;
+    private float _scale = 0.3f;
+    private float _speed = 2.5f;
 
     private void Start()
     {
@@ -20,6 +16,6 @@ public class Audience : MonoBehaviour
 
     private void Update()
     {
-        transform.position = _basePos + new Vector3(0, Mathf.Sin(Time.time * speed) * scale, 0);
+        transform.position = _basePos + new Vector3(0, Mathf.Sin((Time.time * _speed) + _offset) * _scale, 0);
     }
 }

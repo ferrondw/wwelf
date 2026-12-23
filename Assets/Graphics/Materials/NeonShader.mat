@@ -44,7 +44,7 @@ Material:
     - _Intensity: 1
     - _InterlaceSpeed: 0.2
     - _InterlaceStrength: 0
-    - _PixelSize: 300
+    - _PixelSize: 370
     - _Saturation: 1.1
     m_Colors: []
   m_BuildTextureStacks: []
