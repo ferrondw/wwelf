@@ -14,10 +14,14 @@ public class Player : MonoBehaviour
     [SerializeField] private Slider healthSlider;
     [SerializeField] private Postmatch postMatch;
     [SerializeField] private CameraFollow follow;
+    [SerializeField] private float hitCooldown = 0.4f;
+    [SerializeField] private AudioSource slipupSource;
+    [SerializeField] private AudioSource hitSource;
 
     private bool _locked = true;
     private int _health;
     private bool _stunned;
+    private float _cooldown;
 
     public void Lock()
     {
@@ -60,12 +64,12 @@ public class Player : MonoBehaviour
             transform.LookAt(lookAtTarget, transform.up);
         }
 
-        if (Input.GetKeyDown(KeyCode.I))
+        if (Input.GetKeyDown(KeyCode.I) && Time.time - _cooldown > hitCooldown && !_stunned)
         {
             LeftPunch();
         }
 
-        if (Input.GetKeyDown(KeyCode.P))
+        if (Input.GetKeyDown(KeyCode.P) && Time.time - _cooldown > hitCooldown && !_stunned)
         {
             RightPunch();
         }
@@ -83,6 +87,7 @@ public class Player : MonoBehaviour
 
         if (_health == 0)
         {
+            TweenRunner.Instance.KillAllFrom(transform);
             postMatch.OnGameEnd(false);
         }
     }
@@ -92,6 +97,7 @@ public class Player : MonoBehaviour
         if (_stunned) return;
         follow.SetTarget(1);
         var dir = -transform.forward;
+        slipupSource.Play();
         _stunned = true;
         transform.EulerRotateTo(new Vector3(0, 3000, 0), 2, EaseType.Linear);
         transform.MoveTo(transform.position + dir * 4, 2, EaseType.OutQuad).OnComplete(() =>
@@ -108,8 +114,10 @@ public class Player : MonoBehaviour
         var tween = new Tween<Vector3>(leftArm, () => leftArm.localPosition, value => leftArm.localPosition = value,
             new Vector3(-0.43f, 0.58f, 0.32f), 0.3f, EaseType.OutQuad, Vector3.Lerp);
         TweenRunner.Instance.Run(tween);
+        _cooldown = Time.time;
         if (Vector3.Distance(transform.position, lookAtTarget.position) < 1.8f)
         {
+            hitSource.Play();
             lookAtTarget.GetComponent<Enemy>().Hit();
         }
     }
@@ -121,8 +129,10 @@ public class Player : MonoBehaviour
         var tween = new Tween<Vector3>(rightArm, () => rightArm.localPosition, value => rightArm.localPosition = value,
             new Vector3(0.43f, 0.58f, 0.32f), 0.3f, EaseType.OutQuad, Vector3.Lerp);
         TweenRunner.Instance.Run(tween);
+        _cooldown = Time.time;
         if (Vector3.Distance(transform.position, lookAtTarget.position) < 1.8f)
         {
+            hitSource.Play();
             lookAtTarget.GetComponent<Enemy>().Hit();
         }
     }

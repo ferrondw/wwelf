@@ -24,6 +24,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float hitCooldown;
     [SerializeField] private Postmatch postMatch;
     [SerializeField] private int opponentId;
+    [SerializeField] private AudioSource hitSource;
 
     private float _randomHorizontal;
     private float _randomVertical;
@@ -86,6 +87,7 @@ public class Enemy : MonoBehaviour
             _lastHit = Time.time;
             if (Random.value < hitChance)
             {
+                hitSource.Play();
                 if (Random.value > 0.5f)
                 {
                     LeftPunch();

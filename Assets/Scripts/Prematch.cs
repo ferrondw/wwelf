@@ -20,7 +20,7 @@ public class Prematch : MonoBehaviour
 
     private void Update()
     {
-        if (!(Time.time - _startEnter > 4) || _locked) return;
+        if (!(Time.time - _startEnter > 7.8f) || _locked) return;
         
         _locked = true;
         Source.PlayOneShot(BellRing);
