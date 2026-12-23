@@ -1,4 +1,5 @@
 using System;
+using JetBrains.Annotations;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -33,7 +34,7 @@ public class OpponentPicker : MonoBehaviour
     }
 }
 
-[Serializable]
+[Serializable, CanBeNull]
 public class Opponent
 {
     public string Name;

@@ -12,6 +12,7 @@ public class Player : MonoBehaviour
     [SerializeField] private Collider area;
     [SerializeField] private int maxHealth = 8;
     [SerializeField] private Slider healthSlider;
+    [SerializeField] private Postmatch postMatch;
 
     private bool _locked = true;
     private int _health;
@@ -73,6 +74,11 @@ public class Player : MonoBehaviour
     {
         _health--;
         healthSlider.value = (float)_health / (float)maxHealth;
+        
+        if (_health == 0)
+        {
+            postMatch.OnGameEnd(false);
+        }
     }
 
     public void LeftPunch()

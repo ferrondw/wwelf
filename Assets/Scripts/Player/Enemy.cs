@@ -22,6 +22,8 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float hitChance = 0.6f;
     [SerializeField] private Slider healthSlider;
     [SerializeField] private float hitCooldown;
+    [SerializeField] private Postmatch postMatch;
+    [SerializeField] private int opponentId;
 
     private float _randomHorizontal;
     private float _randomVertical;
@@ -42,6 +44,12 @@ public class Enemy : MonoBehaviour
     private void Start()
     {
         _health = maxHealth;
+    }
+
+    public void ResetHealth()
+    {
+        _health = maxHealth;
+        healthSlider.value = (float)_health / (float)maxHealth;
     }
 
     private void Update()
@@ -93,6 +101,11 @@ public class Enemy : MonoBehaviour
     {
         _health--;
         healthSlider.value = (float)_health / (float)maxHealth;
+
+        if (_health == 0)
+        {
+            postMatch.OnGameEnd(true);
+        }
     }
 
     public void LeftPunch()
