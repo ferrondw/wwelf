@@ -3,6 +3,7 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
+using Yakanashe.Yautl;
 
 public class IntroSequence : MonoBehaviour
 {
@@ -27,10 +28,13 @@ public class IntroSequence : MonoBehaviour
         
         foreach (var line in DialogueLines)
         {
+            Text.ColorTo(Color.white, 0.3f);
             Source.PlayOneShot(line.Clip);
             Text.text = line.Text;
 
-            yield return new WaitForSeconds(line.Clip.length);
+            yield return new WaitForSeconds(line.Clip.length - 0.2f);
+            Text.ColorTo(Color.clear, 0.3f);
+            yield return new WaitForSeconds(0.3f);
         }
         yield return new WaitForSeconds(2);
 

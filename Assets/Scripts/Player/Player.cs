@@ -64,7 +64,7 @@ public class Player : MonoBehaviour
             transform.LookAt(lookAtTarget, transform.up);
         }
 
-        if (Input.GetKeyDown(KeyCode.I) && Time.time - _cooldown > hitCooldown && !_stunned)
+        if (Input.GetKeyDown(KeyCode.O) && Time.time - _cooldown > hitCooldown && !_stunned)
         {
             LeftPunch();
         }
