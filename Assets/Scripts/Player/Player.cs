@@ -88,6 +88,7 @@ public class Player : MonoBehaviour
         if (_health == 0)
         {
             TweenRunner.Instance.KillAllFrom(transform);
+            _stunned = false;
             postMatch.OnGameEnd(false);
         }
     }
