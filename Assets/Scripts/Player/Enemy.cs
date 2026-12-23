@@ -34,6 +34,7 @@ public class Enemy : MonoBehaviour
     public void Lock()
     {
         _locked = true;
+        transform.position = new Vector3(-3, transform.position.y, 3);
     }
 
     public void Unlock()
@@ -74,6 +75,11 @@ public class Enemy : MonoBehaviour
 
         transform.Translate(new Vector3(_randomHorizontal, 0, vertical), Space.Self);
         transform.LookAt(moveToTarget);
+
+        if (distance < 1.2f)
+        {
+            moveToTarget.GetComponent<Player>().Push();
+        }
 
         if (distance > minMaxTargetDistance.x && distance < hitDistance && Time.time - _lastHit > hitCooldown)
         {
